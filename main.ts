@@ -1,6 +1,6 @@
 // The scored work for this entry lives in POSTS.json: four quote posts.
 // This program only carries that file into the folder the harness reads,
-// so each run stays deterministic and leaves nothing else behind.
+// so each run stays deterministic and leaves the folder exactly as found.
 import { copyFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 
