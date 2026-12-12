@@ -1,10 +1,11 @@
-// boost-x-daily entry: the scored work is the 4 quote posts listed in
-// POSTS.json. This program only copies that file to the output directory.
+// The scored work for this entry lives in POSTS.json: four quote posts.
+// This program only carries that file into the folder the harness reads,
+// so each run stays deterministic and leaves nothing else behind.
 import { copyFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 
-const botDir = process.env.MAKEFUN_BOT_DIR ?? ".";
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
+const sourceFolder = process.env.MAKEFUN_BOT_DIR ?? ".";
+const targetFolder = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
 
-await mkdir(outDir, { recursive: true });
-await copyFile(join(botDir, "POSTS.json"), join(outDir, "POSTS.json"));
+await mkdir(targetFolder, { recursive: true });
+await copyFile(join(sourceFolder, "POSTS.json"), join(targetFolder, "POSTS.json"));
